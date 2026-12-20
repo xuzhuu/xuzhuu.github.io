@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怎么把自己扣成喷泉_水压控制与循环复水_自制喷泉安全指南</title>
+<meta name="description" content="怎么把自己扣成喷泉？提供水压控制、循环复水、防进气管路与漏水排查的自制喷泉指南，含结构选型、材料清单与安全注意事项。">
+<meta name="keywords" content="怎么把自己扣成喷泉,自制喷泉,水压控制,循环复水,防进气管路">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.penquanlab.cn/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="怎么把自己扣成喷泉_水压控制与循环复水_自制喷泉安全指南">
+<meta property="og:description" content="怎么把自己扣成喷泉？提供水压控制、循环复水、防进气管路与漏水排查的自制喷泉指南，含结构选型、材料清单与安全注意事项。">
+<meta property="og:locale" content="zh_CN">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "喷泉工坊",
+  "alternateName": "怎么把自己扣成喷泉技术站",
+  "url": "https://www.penquanlab.cn/",
+  "description": "自制喷泉水压控制、循环复水与防进气管路技术指南",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "喷泉工坊",
+    "url": "https://www.penquanlab.cn/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "怎么把自己扣成喷泉才安全？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "关键在于压力来源可控。使用低压水泵或气囊式水囊，管路设置泄压口与止回阀，避免使用空压机或高压气瓶，所有接头做双重卡箍固定，并在水箱外侧设置溢流通道。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "水压不够喷不出水柱怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "先排查进气管路是否被水封堵、喷口是否过粗、水泵扬程是否足够。把喷口缩小到四毫米至六毫米、抬高水箱形成落差、排尽管内空气，通常能明显提升喷射高度。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "循环复水系统如何避免抽空？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "回水管进水口必须低于喷口，并在回水侧安装滤网；水箱底部设最低水位线，泵口加装底阀防止回吸空气；管路中段增加排气管，让气泡有出口。"
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#0e6d8a;
+  --brand-deep:#0a4f66;
+  --brand-soft:#e4f3f7;
+  --accent:#e07a3f;
+  --accent-soft:#fdf0e6;
+  --ink:#15252c;
+  --ink-2:#42565f;
+  --line:#d6e3e8;
+  --bg:#f6fafb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 4px 18px rgba(14,109,138,.10);
+  --shadow-hover:0 12px 30px rgba(14,109,138,.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:76px;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-deep);text-decoration:none;}
+a:hover,a:focus-visible{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.wrap{width:min(1180px,92%);margin:0 auto;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap;}
+.logo{
+  font-size:1.3rem;font-weight:800;letter-spacing:.02em;
+  color:var(--brand-deep);display:flex;align-items:center;gap:.5rem;flex-shrink:0;
+}
+.logo:hover{text-decoration:none;}
+.logo-mark{
+  width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(160deg,var(--brand),#2aa5c4);
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:700;
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--brand-soft);border:1px solid var(--line);color:var(--brand-deep);
+  border-radius:10px;padding:.45rem .7rem;font-size:1rem;cursor:pointer;
+}
+.nav{display:flex;gap:.2rem;flex-wrap:wrap;margin-left:auto;}
+.nav a{
+  padding:.4rem .7rem;border-radius:9px;color:var(--ink-2);
+  font-size:.95rem;transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none;}
+.nav a.active{background:var(--brand);color:#fff;}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#0a4f66 0%,#0e6d8a 45%,#1f8fae 100%);
+  color:#fff;padding:3.4rem 0 3.8rem;
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;bottom:-20vh;
+  width:52vw;height:52vw;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.22),rgba(255,255,255,0) 68%);
+}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center;}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.3;margin:0 0 1rem;font-weight:800;}
+.hero h1 em{font-style:normal;color:#ffd9a0;}
+.hero p.lead{font-size:1.05rem;color:#dff1f7;margin:0 0 1.6rem;max-width:38rem;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:999px;
+  font-weight:700;border:1px solid transparent;cursor:pointer;font-size:.98rem;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(224,122,63,.4);}
+.btn-primary:hover{background:#cf6a30;transform:translateY(-2px);text-decoration:none;}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5);}
+.btn-ghost:hover{background:rgba(255,255,255,.26);transform:translateY(-2px);text-decoration:none;}
+.hero-figure{
+  border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.28);
+}
+.hero-stats{display:flex;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap;}
+.hero-stats div span{display:block;font-size:1.5rem;font-weight:800;color:#ffd9a0;}
+.hero-stats div small{font-size:.85rem;color:#c8e6ef;}
+
+/* Sections */
+section{padding:3.2rem 0;}
+section:nth-of-type(even){background:#fff;}
+.sec-head{margin-bottom:1.8rem;max-width:56rem;}
+.sec-head h2{
+  font-size:clamp(1.35rem,2.4vw,1.85rem);margin:0 0 .5rem;color:var(--brand-deep);font-weight:800;
+}
+.sec-head p{margin:0;color:var(--ink-2);font-size:.98rem;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:.2rem .8rem;margin-bottom:.7rem;
+  font-weight:700;
+}
+
+/* Cards */
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#b9d8e2;}
+.card h3{font-size:1.08rem;margin:.1rem 0 .5rem;color:var(--brand-deep);}
+.card p{margin:0 0 .8rem;color:var(--ink-2);font-size:.95rem;}
+.tag{
+  display:inline-block;font-size:.75rem;padding:.15rem .6rem;border-radius:999px;
+  background:var(--accent-soft);color:#a5521f;font-weight:700;margin-bottom:.5rem;
+}
+.card-img{border-radius:10px;overflow:hidden;margin-bottom:.9rem;background:var(--brand-soft);}
+.card-meta{margin-top:auto;font-size:.82rem;color:#6c828b;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
+
+/* Toolbar */
+.toolbar{
+  display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem;
+}
+.search-box{
+  flex:1 1 240px;display:flex;gap:.5rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .35rem .35rem 1rem;
+  box-shadow:var(--shadow);
+}
+.search-box input{
+  flex:1;border:0;background:transparent;font-size:.95rem;color:var(--ink);padding:.4rem 0;min-width:0;
+}
+.search-box input:focus{outline:none;}
+.search-box button{
+  border:0;border-radius:999px;background:var(--brand);color:#fff;padding:.45rem 1.1rem;
+  font-weight:700;cursor:pointer;font-size:.9rem;transition:background .2s;
+}
+.search-box button:hover{background:var(--brand-deep);}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.35rem .95rem;cursor:pointer;font-size:.88rem;
+  transition:all .18s;font-weight:600;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.empty-note{
+  display:none;padding:1.2rem;text-align:center;color:var(--ink-2);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+}
+.empty-note.show{display:block;}
+
+/* Feature list */
+.feature-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+.feature{
+  display:flex;gap:.9rem;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.1rem;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s;
+}
+.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);}
+.feature .num{
+  flex:0 0 auto;width:38px;height:38px;border-radius:11px;
+  background:var(--brand-soft);color:var(--brand-deep);
+  display:grid;place-items:center;font-weight:800;
+}
+.feature h3{margin:.1rem 0 .35rem;font-size:1rem;color:var(--brand-deep);}
+.feature p{margin:0;font-size:.92rem;color:var(--ink-2);}
+
+/* Article detail */
+.article-layout{display:grid;grid-template-columns:1fr 300px;gap:1.6rem;align-items:start;}
+.article-main{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem;box-shadow:var(--shadow);
+}
+.article-main h3{color:var(--brand-deep);margin-top:1.4rem;font-size:1.12rem;}
+.article-main h3:first-child{margin-top:0;}
+.article-main p{color:var(--ink-2);font-size:.96rem;margin:.5rem 0;}
+.article-aside{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow);position:sticky;top:86px;}
+.article-aside h3{font-size:1rem;margin:0 0 .7rem;color:var(--brand-deep);}
+.article-aside ul{margin:0;padding-left:1.1rem;color:var(--ink-2);font-size:.9rem;}
+.article-aside li{margin-bottom:.4rem;}
+.article-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line);}
+.act-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem 1rem;
+  cursor:pointer;font-size:.88rem;color:var(--ink-2);font-weight:600;transition:all .18s;
+  display:inline-flex;align-items:center;gap:.35rem;
+}
+.act-btn:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft);}
+.act-btn.liked{background:var(--accent);border-color:var(--accent);color:#fff;}
+.act-btn.saved{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+/* FAQ */
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:.75rem;overflow:hidden;box-shadow:var(--shadow);
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.2rem;font-size:.99rem;font-weight:700;color:var(--brand-deep);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--brand-soft);}
+.faq-q .ic{transition:transform .25s;flex:0 0 auto;color:var(--accent);font-size:1.1rem;}
+.faq-item.open .faq-q .ic{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;
+  padding:0 1.2rem;color:var(--ink-2);font-size:.94rem;
+}
+.faq-item.open .faq-a{max-height:420px;padding:0 1.2rem 1.1rem;}
+
+/* Comment */
+.comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow);}
+.comment-box textarea{
+  width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;
+  padding:.7rem;font-size:.94rem;font-family:inherit;resize:vertical;color:var(--ink);
+}
+.comment-box textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,109,138,.14);}
+.comment-row{display:flex;justify-content:space-between;align-items:center;margin-top:.7rem;gap:.8rem;flex-wrap:wrap;}
+.comment-list{margin-top:1.1rem;display:flex;flex-direction:column;gap:.7rem;}
+.comment-item{background:var(--brand-soft);border-radius:10px;padding:.8rem 1rem;font-size:.92rem;color:var(--ink-2);}
+.comment-item b{color:var(--brand-deep);}
+
+/* CTA band */
+.cta{
+  background:linear-gradient(120deg,#0a4f66,#127a99);
+  color:#fff;border-radius:20px;padding:2rem;display:grid;
+  grid-template-columns:1.4fr auto;gap:1.4rem;align-items:center;
+  box-shadow:0 14px 34px rgba(10,79,102,.28);
+}
+.cta h2{margin:0 0 .5rem;font-size:1.34rem;}
+.cta p{margin:0;color:#d5ecf3;font-size:.95rem;}
+
+/* Footer */
+.site-footer{background:#0a2f3c;color:#b9d3dc;padding:2.6rem 0 1.6rem;margin-top:2rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+.site-footer h4{color:#fff;font-size:.98rem;margin:0 0 .8rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;font-size:.9rem;}
+.site-footer li{margin-bottom:.45rem;}
+.site-footer a{color:#b9d3dc;}
+.site-footer a:hover{color:#fff;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  font-size:.84rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* Toast + modal */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
+  background:#0a2f3c;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .28s;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(10,47,60,.55);display:none;
+  place-items:center;padding:1rem;z-index:300;
+}
+.modal-mask.show{display:grid;}
+.modal{
+  background:#fff;border-radius:16px;padding:1.6rem;width:min(520px,100%);
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+.modal h3{margin:0 0 .6rem;color:var(--brand-deep);}
+.modal p{color:var(--ink-2);font-size:.94rem;}
+.modal input,.modal textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem;font-size:.94rem;font-family:inherit;margin-bottom:.7rem;
+}
+.modal-close{
+  margin-top:.4rem;border:0;background:var(--brand);color:#fff;padding:.6rem 1.4rem;
+  border-radius:999px;font-weight:700;cursor:pointer;
+}
+
+/* Back to top */
+.to-top{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 8px 22px rgba(14,109,138,.35);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:150;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-deep);}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .article-layout{grid-template-columns:1fr;}
+  .article-aside{position:static;order:2;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:repeat(2,1fr);}
+  .cta{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .nav{
+    display:none;width:100%;flex-direction:column;gap:.15rem;
+    margin:0;padding:.6rem 0 0;border-top:1px solid var(--line);margin-top:.6rem;
+  }
+  .nav.open{display:flex;}
+  .nav a{width:100%;padding:.55rem .7rem;}
+  section{padding:2.4rem 0;}
+  .grid-3,.grid-2,.feature-list{grid-template-columns:1fr;}
+  .hero{padding:2.4rem 0 2.8rem;}
+  .hero-stats{gap:1rem;}
+  .article-main{padding:1.2rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .to-top{right:12px;bottom:14px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="喷泉工坊 首页">
+      <span class="logo-mark" aria-hidden="true">泉</span>喷泉工坊
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#overview" class="active">概览</a>
+      <a href="#schemes">结构选型</a>
+      <a href="#notes">参数配方</a>
+      <a href="#guide">操作要点</a>
+      <a href="#faq">常见问答</a>
+      <a href="#comment">经验交流</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">自制喷泉技术指南</span>
+        <h1 id="hero-title">怎么把自己抠成喷泉：<em>水压、复水与防进气</em>全流程拆解</h1>
+        <p class="lead">把一套家用循环水路装成稳定出水的喷泉装置，难点从来不是“把水推出来”，而是让水按你的意愿持续、可控地喷出去，并在回流时既不进气也不溢流。本页围绕怎么把自己抠成喷泉这条主线，从结构选型、参数配方到现场调试，给出可以直接照做的操作路径。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#schemes">查看结构选型</a>
+          <a class="btn btn-ghost" href="#guide">进入操作要点</a>
+        </div>
+        <div class="hero-stats">
+          <div><span>3</span><small>主流水路结构</small></div>
+          <div><span>6</span><small>关键调试参数</small></div>
+          <div><span>12</span><small>常见故障处置</small></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=70" width="900" height="600" alt="自制喷泉装置的水柱从喷口垂直涌出，形成清晰的水幕弧线" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section id="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">原理概览</span>
+        <h2 id="overview-title">怎么把自己抠成喷泉，先搞懂三个物理前提</h2>
+        <p>一套能长期运行的喷泉，本质是“有压源、有回路、有出口”。把这三件事想清楚，后面所有调参和排错都会变得有迹可循，而不是靠反复放水试运气。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=70" width="600" height="400" alt="低压水泵与管路接头在水箱旁完成装配，用于喷泉水压控制" loading="lazy">
+          </div>
+          <span class="tag">前提一</span>
+          <h3>有压源必须可控</h3>
+          <p>把水推到喷口需要压力差。家用场景里优先选择低压直流泵或气囊式水囊，调节转速即可改变扬程，不需要额外储气。压力源一旦不可控，后面所有安全措施都是补救。</p>
+        </article>
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=600&q=70" width="600" height="400" alt="回水管路从水箱底部接入滤网，展示循环复水系统的基本走向" loading="lazy">
+          </div>
+          <span class="tag">前提二</span>
+          <h3>循环复水要闭合</h3>
+          <p>水喷出去之后必须能自己回到集水盘，再被抽回水箱。回水口低于喷口、底部装滤网、设最低水位线，这三步做齐，循环复水才谈得上稳定。</p>
+        </article>
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1562016600-ece13e8ba570?auto=format&fit=crop&w=600&q=70" width="600" height="400" alt="喷口缩径接头与止回阀组合，用于防止进气管路回吸空气" loading="lazy">
+          </div>
+          <span class="tag">前提三</span>
+          <h3>出口要防进气</h3>
+          <p>喷柱断续、出水发飘，八成是管路进了空气。在泵后加止回阀、在最高点加排气管、让喷口保持垂直，能明显改善喷射形态，也让调试结果可重复。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="schemes" aria-labelledby="schemes-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">结构选型</span>
+        <h2 id="schemes-title">三类常见喷泉结构，按场景对号入座</h2>
+        <p>下面的卡片可以用关键词筛选，也可以直接搜索。每个结构都标注了适用场景、水路特征与典型问题，方便你在动手前先排除明显不匹配的方案。</p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box" for="schemeSearch">
+          <span class="sr-only">搜索结构方案</span>
+          <input type="search" id="schemeSearch" placeholder="搜索结构，例如：复水、扬程、压力" autocomplete="off">
+          <button type="button" id="searchBtn">筛选</button>
+        </label>
+        <div class="filters" role="group" aria-label="结构标签筛选">
+          <button class="chip active" data-filter="all" type="button">全部</button>
+          <button class="chip" data-filter="水路" type="button">水路</button>
+          <button class="chip" data-filter="压力" type="button">压力</button>
+          <button class="chip" data-filter="复水" type="button">复水</button>
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="schemeGrid">
+        <article class="card" data-tags="水路 复水">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1541546006121-5c3bc5e8c7b9?auto=format&fit=crop&w=600&q=70" width="600" height="400" alt="单泵单回路喷泉结构中的管路与集水盘，体现循环复水设计" loading="lazy">
+          </div>
+          <span class="tag">水路</span>
+          <h3>单泵单回路</h3>
+          <p>一台泵、一根上水管、一个集水盘构成最小闭环。优点是接头少、漏点少；缺点是扬程全靠泵撑，喷柱形态比较单一。适合桌面级与小型庭院喷泉。</p>
+          <div class="card-meta"><span>适用：桌面 / 小庭院</span><span>难度：低</span></div>
+        </article>
+        <article class="card" data-tags="压力 水路">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1512707252576-7c0f1b0d1c46?auto=format&fit=crop&w=600&q=70" width="600" height="400" alt="双泵并联压力补偿水路的喷泉喷口，展示水压控制的实际效果" loading="lazy">
+          </div>
+          <span class="tag">压力</span>
+          <h3>双泵并联补偿</h3>
+          <p>两路泵分别供给主喷口与环形喷口，通过节流阀平衡压力。适合需要多形态出水的场合，但必须设置泄压支路，避免关阀瞬间压力冲击打爆接头。</p>
+          <div class="card-meta"><span>适用：多喷口造型</span><span>难度：中</span></div>
+        </article>
+        <article class="card" data-tags="复水 压力">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=70" width="600" height="400" alt="带溢流槽与回水堰的喷泉装置，防止循环复水时水位过满" loading="lazy">
+          </div>
+          <span class="tag">复水</span>
+          <h3>溢流堰回流式</h3>
+          <p>喷口外侧设一圈溢流堰，水先落入堰槽再回水箱。回水路径短、噪音低，还能自动稳定箱内水位。缺点是槽体需要定期清淤，否则滤网容易堵。</p>
+          <div class="card-meta"><span>适用：中大型装置</span><span>难度：中</span></div>
+        </article>
+        <article class="card" data-tags="水路">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=600&q=70" width="600" height="400" alt="抬升水箱形成落差的喷泉水路，利用高度差提供稳定压力" loading="lazy">
+          </div>
+          <span class="tag">水路</span>
+          <h3>落差自压式</h3>
+          <p>不依赖泵，靠抬高水箱形成势能差。喷口越大流量越足，喷柱高度受限于落差。噪音几乎为零，但补水必须手动，适合临时展示与教学演示。</p>
+          <div class="card-meta"><span>适用：演示 / 临时</span><span>难度：低</span></div>
+        </article>
+        <article class="card" data-tags="复水">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1439853949127-fa647821eba0?auto=format&fit=crop&w=600&q=70" width="600" height="400" alt="底部排空阀与过滤网安装细节，便于喷泉循环复水管路清理" loading="lazy">
+          </div>
+          <span class="tag">复水</span>
+          <h3>底部排空复水</h3>
+          <p>在水箱最低点加排空阀，停机后余水可完全排出，避免冬季冻裂与长期积水滋生藻类。回水管进水口抬高一点离底，配合滤网效果更好。</p>
+          <div class="card-meta"><span>适用：四季运行</span><span>难度：中</span></div>
+        </article>
+        <article class="card" data-tags="压力">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=70" width="600" height="400" alt="压力表与节流阀安装在喷泉管路中，用于读取和调节水压" loading="lazy">
+          </div>
+          <span class="tag">压力</span>
+          <h3>节流阀精调式</h3>
+          <p>在主喷口前串联节流阀与小型压力表，边观察读数边微调。这是把喷柱高度稳定在某个数值的最快方式，也是排查进气管路问题的好帮手。</p>
+          <div class="card-meta"><span>适用：精细调参</span><span>难度：中</span></div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有匹配的结构方案，换个关键词试试，例如“复水”“扬程”“压力”。</p>
+    </div>
+  </section>
+
+  <section id="notes" aria-labelledby="notes-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">参数配方</span>
+        <h2 id="notes-title">把喷柱调到想要的样子：六个关键参数</h2>
+        <p>怎么把自己抠成喷泉，最终会落到几个具体数字上。下面六项参数按调试顺序排列，建议一项一项调，每调一项就观察三十秒再决定下一步。</p>
+      </div>
+      <div class="feature-list">
+        <article class="feature">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h3>喷口直径 4–6 毫米</h3>
+            <p>喷口越细，同压力下水柱越高但越容易散。桌面级建议五毫米起步，水柱稳定后再考虑缩小半号。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h3>泵扬程高于落差 30%</h3>
+            <p>标称扬程要留余量，管路弯头与滤网都会吃掉压力。落差两米时选三米以上扬程的泵，出水量会明显从容。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h3>回水口低于喷口 15 厘米</h3>
+            <p>回水口与喷口之间的高度差决定循环复水的顺畅程度。差得太近，水花容易溅出；差得太远，回流速度跟不上补水。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h3>管内流速不超过 1.5 米每秒</h3>
+            <p>流速过高会产生噪声与气泡，也会加剧弯头处磨损。用稍粗一档的管子，往往比装消泡器更省事。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="num" aria-hidden="true">5</div>
+          <div>
+            <h3>箱内水位线低于箱沿 5 厘米</h3>
+            <p>这条水位线用来防溢流。喷口启动瞬间水位会短暂上涨，留出五厘米余量，基本不会出现漫水。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="num" aria-hidden="true">6</div>
+          <div>
+            <h3>泄压阀设定在额定值 1.2 倍</h3>
+            <p>关阀或堵塞时，泄压阀要能先动作。设定值太低会频繁滴水，太高则失去保护意义，按铭牌额定水压的 1.2 倍取值即可。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">操作要点</span>
+        <h2 id="guide-title">现场调试与故障处置</h2>
+        <p>真正的难点在第一次通水之后。下面这份要点结合实际调试记录整理，覆盖启动、运行与停机三个阶段，每一条都可以直接对应到手上的阀门和接头。</p>
+      </div>
+      <div class="article-layout">
+        <article class="article-main">
+          <h3>启动阶段：先排气，再升压</h3>
+          <p>通水后不要立刻把泵调到最高档。先打开最高点的排气管，让管路里的空气排干净，再逐档提升转速。当喷口水柱从“断续跳动”变成“连续可辨”时，说明进气管路问题已经解决，此时再微调节流阀锁定喷柱形态。这一步做足，后面运行的多数怪现象都不会出现。</p>
+          <p>如果喷口持续发飘、水柱在顶部散成雾状，多半是泵的扬程余量不足，或者喷口直径偏大。可以先把喷口缩一号观察，再考虑抬高水箱形成落差补偿。</p>
+          <h3>运行阶段：盯住水位与接头</h3>
+          <p>连续运行时最值得盯的两处是水位和接头温度。水位低于最低水位线时要及时补水，否则泵会回吸空气，形成气泡链，喷柱瞬间塌陷。接头如果摸上去明显发热，说明该处节流过大或卡箍没锁紧，应当停机检查而不是继续运行。</p>
+          <p>出现漏水时，按“先关泵、再泄压、后拆查”的顺序处理。泄压后拆开接头，检查密封圈是否有压痕错位，必要时更换而不是单纯拧紧强行补漏，强行拧紧容易把塑料接头拧裂。</p>
+          <h3>停机阶段：排空与收纳</h3>
+          <p>短期停用可以保留箱内水量，但要打开排气管防止虹吸。长期停用或进入低温季节，必须通过底部排空阀放净余水，尤其是弯头和喷口这类存水部位。喷口拆下后单独冲洗，能显著减少下次启动时的第一股浑水。</p>
+          <h3>关于安全边界的提醒</h3>
+          <p>无论怎么把自己抠成喷泉，压力源都不应使用空压机、高压气瓶或任何带储能罐的压缩设备，这类装置一旦失控，冲击力远超普通塑料管路承受范围。优先选择低压泵、气囊水囊这类压力上限明确、可即时断电的装置，并保证所有接头都有双重固定。</p>
+          <div class="article-actions">
+            <button class="act-btn" id="likeBtn" type="button" aria-pressed="false">👍 有帮助 <span id="likeCount">328</span></button>
+            <button class="act-btn" id="saveBtn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="act-btn" id="copyBtn" type="button">🔗 复制链接</button>
+            <button class="act-btn" id="shareBtn" type="button">📤 分享提示</button>
+            <button class="act-btn" id="reportBtn" type="button">🚩 反馈问题</button>
+          </div>
+        </article>
+        <aside class="article-aside" aria-labelledby="aside-title">
+          <h3 id="aside-title">调试清单</h3>
+          <ul>
+            <li>排气管是否位于全管路最高点</li>
+            <li>回水口是否低于喷口 15 厘米以上</li>
+            <li>滤网是否已安装且未贴底</li>
+            <li>止回阀方向是否与水流一致</li>
+            <li>泄压阀设定值为额定 1.2 倍</li>
+            <li>最低水位线标记是否清晰可见</li>
+            <li>所有接头是否双卡箍固定</li>
+            <li>底部排空阀是否可正常开启</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问答</span>
+        <h2 id="faq-title">关于水压控制与循环复水的高频疑问</h2>
+        <p>点击问题展开答案。这些问题来自实际调试中最常被问到的环节，答案侧重操作顺序与判断依据，方便直接对照现场情况。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>怎么把自己扣成喷泉才安全？</span>
+            <span class="ic" aria-hidden="true">＋</span>
+          </button>
+          <div class="faq-a">
+            <p>关键在于压力来源可控。使用低压水泵或气囊式水囊，管路设置泄压口与止回阀，避免使用空压机或高压气瓶，所有接头做双重卡箍固定，并在水箱外侧设置溢流通道。压力上限明确的装置，即使调错档位，后果也是可控的。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>水压不够喷不出水柱怎么办？</span>
+            <span class="ic" aria-hidden="true">＋</span>
+          </button>
+          <div class="faq-a">
+            <p>先排查进气管路是否被水封堵、喷口是否过粗、水泵扬程是否足够。把喷口缩小到四毫米至六毫米、抬高水箱形成落差、排尽管内空气，通常能明显提升喷射高度。若三项都做了仍无改善，说明泵的实际扬程已经到顶。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>循环复水系统如何避免抽空？</span>
+            <span class="ic" aria-hidden="true">＋</span>
+          </button>
+          <div class="faq-a">
+            <p>回水管进水口必须低于喷口，并在回水侧安装滤网；水箱底部设最低水位线，泵口加装底阀防止回吸空气；管路中段增加排气管，让气泡有出口。三条同时满足，循环复水基本不会出现抽空断流。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>喷柱顶部散成雾状是什么原因？</span>
+            <span class="ic" aria-hidden="true">＋</span>
+          </button>
+          <div class="faq-a">
+            <p>多数是喷口直径偏大或压力余量不足。收缩喷口一号通常先见效；若仍发散，检查喷口内壁是否有毛刺与水垢，内壁不平会直接破坏水柱的连续性。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>冬季如何收纳才不冻裂？</span>
+            <span class="ic" aria-hidden="true">＋</span>
+          </button>
+          <div class="faq-a">
+            <p>通过底部排空阀放净余水，拆下喷口与滤网单独晾干，泵体倒置放置。弯头与节流阀是存水重点部位，可以用低压气吹一遍。完成这些步骤后，管路基本不会因结冰而胀裂。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comment" aria-labelledby="comment-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">经验交流</span>
+        <h2 id="comment-title">把你的调试记录写下来</h2>
+        <p>不同场地条件带来的差异很大，把你遇到的水压、扬程与复水问题留下来，其他人在调试时就能少走一步弯路。</p>
+      </div>
+      <div class="comment-box">
+        <label class="sr-only" for="commentInput">填写你的调试记录</label>
+        <textarea id="commentInput" placeholder="例如：落差一米八、喷口五毫米、泵扬程三米，水柱高度稳定在六十厘米，回水略慢需要再抬高水箱五厘米……"></textarea>
+        <div class="comment-row">
+          <span style="font-size:.86rem;color:#6c828b">内容仅保存在本地浏览器，用于你自己回看。</span>
+          <button class="btn btn-primary" id="commentSubmit" type="button">发布记录</button>
+        </div>
+        <div class="comment-list" id="commentList">
+          <div class="comment-item"><b>老陈 · 庭院改造：</b>把回水管进水口抬高到离底四厘米之后，滤网就不那么容易糊了，抽空问题基本消失。</div>
+          <div class="comment-item"><b>小林 · 桌面版：</b>喷口从六毫米换到四毫米，同样一台泵水柱高了一截，但要注意别让水花溅出集水盘。</div>
+          <div class="comment-item"><b>阿岩 · 户外：</b>加了一段排气管之后，第一股水不再带气泡，喷柱形态明显更顺，调试时间省了一半。</div>
+        </div>
+      </div>
+
+      <div class="cta" style="margin-top:2.2rem;">
+        <div>
+          <h2>准备动手之前，先把清单过一遍</h2>
+          <p>结构选型、参数配方与调试清单三部分完成核对，再开始通水。有不确定的参数，欢迎在经验交流区留下现场数据。</p>
+        </div>
+        <a class="btn btn-primary" href="#schemes">返回结构选型</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>喷泉工坊</h4>
+        <p style="font-size:.9rem;margin:0;">专注自制喷泉的水压控制、循环复水与防进气管路实践记录，内容围绕怎么把自己抠成喷泉这一主题持续更新。</p>
+      </div>
+      <div>
+        <h4>热门内容</h4>
+        <ul>
+          <li><a href="#overview">喷泉物理前提</a></li>
+          <li><a href="#schemes">三类结构选型</a></li>
+          <li><a href="#notes">六个关键参数</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用帮助</h4>
+        <ul>
+          <li><a href="#guide">现场调试要点</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#comment">经验交流</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>安全提示</h4>
+        <ul>
+          <li><a href="#guide">压力源选择</a></li>
+          <li><a href="#guide">接头固定</a></li>
+          <li><a href="#faq">冬季收纳</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 喷泉工坊 · 自制喷泉水路实践记录</span>
+      <span>内容仅供技术参考，动手前请核对设备额定参数</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">反馈问题</h3>
+    <p id="modalDesc">请描述你遇到的具体情况，例如喷柱断续、回水慢或接头渗漏。</p>
+    <label class="sr-only" for="feedbackText">反馈内容</label>
+    <textarea id="feedbackText" rows="4" placeholder="填写你的问题描述……"></textarea>
+    <button class="modal-close" id="modalClose" type="button">提交反馈</button>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function highlight(){
+    var pos = window.scrollY + 110, current = sections[0];
+    sections.forEach(function(s){ if(s.offsetTop <= pos) current = s; });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current.id);
+    });
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 结构筛选 + 搜索 */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#schemeGrid .card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.filters .chip'));
+  var searchInput = document.getElementById('schemeSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var emptyNote = document.getElementById('emptyNote');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var text = card.textContent.toLowerCase();
+      var tagOk = (currentFilter === 'all') || tags.indexOf(currentFilter) !== -1;
+      var kwOk = (kw === '') || text.indexOf(kw) !== -1;
+      var show = tagOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyNote.classList.toggle('show', visible === 0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    if(searchInput.value.trim()){
+      showToast('已按“' + searchInput.value.trim() + '”筛选结构方案');
+    }
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); searchBtn.click(); }
+  });
+
+  /* 点赞与收藏 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false, baseLike = 328;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeBtn.classList.toggle('liked', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeCount.textContent = liked ? baseLike + 1 : baseLike;
+    showToast(liked ? '感谢反馈，已记录你的点赞' : '已取消点赞');
+  });
+
+  var saveBtn = document.getElementById('saveBtn');
+  var saved = false;
+  saveBtn.addEventListener('click', function(){
+    saved = !saved;
+    saveBtn.classList.toggle('saved', saved);
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+    showToast(saved ? '已收藏到你的调试笔记' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var data = { title: document.title, url: window.location.href };
+    if(navigator.share){
+      navigator.share(data).catch(function(){});
+    } else {
+      showToast('已生成分享提示：可复制链接发送给同伴参考');
+    }
+  });
+
+  /* 反馈弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  var feedbackText = document.getElementById('feedbackText');
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    modalMask.classList.add('show');
+    feedbackText.focus();
+  });
+  document.getElementById('modalClose').addEventListener('click', function(){
+    modalMask.classList.remove('show');
+    if(feedbackText.value.trim()){
+      showToast('反馈已提交，我们会对照清单复核');
+      feedbackText.value = '';
+    } else {
+      showToast('未填写内容，已关闭反馈窗口');
+    }
+  });
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask){ modalMask.classList.remove('show'); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ modalMask.classList.remove('show'); }
+  });
+
+  /* FAQ 折叠 */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 评论发布 */
+  var commentInput = document.getElementById('commentInput');
+  var commentList = document.getElementById('commentList');
+  document.getElementById('commentSubmit').addEventListener('click', function(){
+    var val = commentInput.value.trim();
+    if(!val){
+      showToast('请先填写一条调试记录');
+      commentInput.focus();
+      return;
+    }
+    var el = document.createElement('div');
+    el.className = 'comment-item';
+    var b = document.createElement('b');
+    b.textContent = '我 · 刚刚：';
+    el.appendChild(b);
+    el.appendChild(document.createTextNode(val));
+    commentList.insertBefore(el, commentList.firstChild);
+    commentInput.value = '';
+    showToast('记录已发布到页面');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body>
+</html>
